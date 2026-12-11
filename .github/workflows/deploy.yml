@@ -68,8 +68,9 @@ jobs:
       - name: Deploy to cPanel (FTP)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ftp.pilseasy-logistique.fr
-          username: push@ebchristianfellowship.org
+          # FTP_SERVER / FTP_USERNAME secrets pick the host; without them the old LWS values are used.
+          server: ${{ secrets.FTP_SERVER || 'ftp.pilseasy-logistique.fr' }}
+          username: ${{ secrets.FTP_USERNAME || 'push@ebchristianfellowship.org' }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           port: 21
